@@ -4,6 +4,15 @@ For every dream in the world.
 
 Astro와 Tailwind CSS로 만든 한국어·영어 블로그입니다. 글은 저장소 안의 MDX 파일로 관리합니다.
 
+## Peace Story의 역할과 디자인
+
+개인 홈페이지의 글 공간입니다. 소개와 포트폴리오는 본사이트에서 다룹니다. 일상과 생각, 취미, 개발 경험을 한 목록에 발행하고 태그로 묶습니다. 본사이트와 연결할 주소는 아직 정하지 않았습니다. 현재 링크는 사이트 루트를 기준으로 합니다.
+
+- [공통 스타일](src/styles/global.css)에서 색과 서체를 관리합니다. 밝은 바탕에는 울트라마린 `#2535D5`, 짙은 남색 바탕에는 `#99ADFF`를 씁니다. 제목과 링크, 선택한 메뉴에 강조색을 쓰고 긴 글은 본문색으로 표시합니다.
+- 헤더 이름과 슬로건은 Outfit, 본문은 Pretendard를 사용합니다. 목록은 최대 58rem, 본문은 좌우 여백을 포함해 최대 46rem입니다.
+- 헤더와 파비콘은 [사각형 심벌](public/favicon.svg)을 공유합니다. 홈의 [Peace Story 레터링](src/icons/wordmark.svg)은 대문자 높이, 소문자 높이, 기준선에 맞춰 그린 SVG입니다. [홈 상단](src/components/StoryMasthead.astro)에서 배경과 획 굵기를 조절합니다. 저작권 표기는 © Nuripeace입니다.
+- `coverImage`를 생략하면 기존 그라데이션 표지를 사용합니다. [표지 선택 함수](src/utils/cover.ts)가 글 상단과 공유 이미지에 쓸 표지를 함께 결정합니다. 향후 문서 유형별 그라데이션을 추가할 때도 직접 지정한 표지를 우선합니다. 예제처럼 기본 표지 경로가 명시된 글은 해당 줄을 지워야 자동 선택이 적용됩니다.
+
 ## 로컬 실행
 
 Node.js 22와 Bun으로 확인했습니다.
@@ -26,7 +35,6 @@ bun run dev
 title: 첫 번째 글
 author: 필명
 avatar: ../images/default-avatar.webp
-coverImage: ../images/default-background.webp
 publishedDate: 2026-01-01
 excerpt: RSS와 공유 화면에 쓸 한 문장입니다.
 tags: ["개발 기록", "Astro"]

@@ -13,7 +13,6 @@ interface Props {
 
 const { avatar, author, publishedDate, wordCount, locale } = Astro.props;
 const totalTimeToRead = Math.ceil(wordCount / 200);
-const totalTimeToSkim = Math.ceil(wordCount / 500);
 
 const readableDate = new Intl.DateTimeFormat(locale, {
 	year: "numeric",
@@ -24,7 +23,7 @@ const isoDate = publishedDate.toISOString();
 ---
 
 <div
-	class="text-muted/75 info-list my-4 flex flex-wrap items-center justify-center space-x-2 text-sm"
+	class="text-muted info-list my-4 flex flex-wrap items-center justify-center space-x-2 text-sm"
 >
 	<div class="flex items-center gap-1">
 		{
@@ -41,9 +40,9 @@ const isoDate = publishedDate.toISOString();
 		{author}
 	</div>
 	<time datetime={isoDate}>
-		Published on {readableDate}
+		{readableDate}
 	</time>
 	<p>
-		{totalTimeToSkim} min read ({totalTimeToRead} min read total)
+		{locale === "ko" ? `약 ${totalTimeToRead}분` : `${totalTimeToRead} min read`}
 	</p>
 </div>

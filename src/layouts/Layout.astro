@@ -115,20 +115,20 @@ const languageOptions: LanguageOption[] = SUPPORTED_LOCALES.map(
 			type="font/woff2"
 			crossorigin
 		/>
-		<link
-			rel="preload"
-			href="/fonts/outfit.woff2"
-			as="font"
-			type="font/woff2"
-			crossorigin
-		/>
-
 		<!-- ASTRO CLIENT ROUTER -->
 		<ClientRouter />
 	</head>
-	<body class="bg-background text-foreground mx-auto sm:w-full">
+	<body class="bg-background text-foreground flex min-h-svh flex-col">
 		<slot name="reading-indicator" />
 		<Header locale={locale} languageOptions={languageOptions} />
 		<slot />
+		<footer class="story-width mt-auto flex items-center justify-between border-t border-line py-7 text-sm text-muted">
+			<span>© Nuripeace</span>
+			<a href="/rss.xml" class="inline-flex items-center gap-2 hover:text-ultramarine">
+				<svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+					<circle cx="4" cy="16" r="1" /><path d="M3 9a8 8 0 0 1 8 8M3 3a14 14 0 0 1 14 14" />
+				</svg>RSS
+			</a>
+		</footer>
 	</body>
 </html>

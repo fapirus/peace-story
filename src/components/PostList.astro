@@ -11,7 +11,7 @@ type Props = {
 const { blogs, locale } = Astro.props;
 ---
 
-<div class="group space-y-2">
+<div class="divide-y divide-line">
 	{blogs.map((blog) => (
 		<Post blog={blog} locale={locale} />
 	))}

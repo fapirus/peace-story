@@ -3,9 +3,11 @@ import type { MarkdownHeading } from "astro";
 
 interface Props {
 	headings: MarkdownHeading[];
+	locale: string;
 }
 
-const { headings } = Astro.props;
+const { headings, locale } = Astro.props;
+const label = locale === "ko" ? "목차" : "On this page";
 
 const getMarginClass = (depth: number) => {
 	switch (depth) {
@@ -32,11 +34,11 @@ const getTextSizeClass = (depth: number) => {
 ---
 
 <aside
-	class="xl:border-foreground/50 hidden xl:sticky xl:top-20 xl:block xl:h-fit xl:w-64 xl:overflow-y-auto xl:border-l-2 xl:px-3 xl:py-2"
-	aria-label="Table of contents"
+	class="xl:border-foreground/50 hidden xl:sticky xl:top-24 xl:max-h-[calc(100svh-7rem)] xl:block xl:h-fit xl:w-64 xl:overflow-y-auto xl:border-l-2 xl:px-3 xl:py-2"
+	aria-label={label}
 >
 	<nav>
-		<p class="mb-4 font-normal">On this page</p>
+		<p class="mb-4 font-normal">{label}</p>
 		<ul class="space-y-2 text-sm">
 			{
 				headings.map((heading) => (
@@ -45,7 +47,7 @@ const getTextSizeClass = (depth: number) => {
 					>
 						<a
 							href={`#${heading.slug}`}
-							class="text-muted hover:text-primary"
+							class="text-muted hover:text-ultramarine"
 						>
 							{heading.text}
 						</a>

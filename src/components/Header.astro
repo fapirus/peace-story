@@ -14,49 +14,23 @@ interface Props {
 const { locale, languageOptions } = Astro.props;
 
 const isBlogPage = Astro.url.pathname.includes("/blog/");
-const blogLabel = locale === "ko" ? "블로그" : "Blogs";
-const tagsLabel = locale === "ko" ? "태그" : "Tags";
+const onTags = Astro.url.pathname.startsWith(`/${locale}/tags`);
 ---
 
-<header
-	data-site-header
-	class="group/header text-foreground/80 text-md sticky top-0 z-40 mb-10 w-full border-b border-foreground/5 transition-all duration-200 ease-out bg-background data-[scrolled=true]:bg-background data-[scrolled=true]:text-foreground data-[scrolled=true]:shadow-sm dark:bg-[#050505] dark:border-foreground/10 dark:data-[scrolled=true]:bg-[#0b0b0b]"
->
-	{isBlogPage && <SkipToContent slot="skip-to-content" />}
-	<nav
-		class="mx-auto flex h-16 items-center justify-between transition-[height,padding] duration-200 ease-out max-sm:px-4 sm:max-w-sm md:max-w-xl lg:max-w-3xl group-data-[scrolled=true]/header:h-14"
-	>
-			<a href={`/${locale}`} aria-label={SITE_TITLE} class="flex items-center gap-1.5 whitespace-nowrap">
-				<Logo class="h-6 w-6 rounded-full p-0.5" />
-				<span class="text-base font-semibold tracking-tight max-[359px]:hidden">{SITE_TITLE}</span>
-			</a>
-			<div class="flex items-center gap-2 sm:gap-4">
-				<a href={`/${locale}`}>{blogLabel}</a>
-				<a href={`/${locale}/tags`}>{tagsLabel}</a>
+<header class="sticky top-0 z-40 border-b border-line bg-background">
+	{isBlogPage && <SkipToContent />}
+	<nav class="story-width flex h-17 items-center justify-between sm:h-20">
+		<a href={`/${locale}`} aria-label={SITE_TITLE} class="flex items-center gap-2">
+			<Logo />
+			<span class="font-display text-xl font-[320] tracking-[-.03em] max-[460px]:hidden">{SITE_TITLE}</span>
+		</a>
+		<div class="flex items-center gap-3 text-sm font-medium sm:gap-7 sm:text-base">
+			<a href={`/${locale}`} aria-current={!onTags ? "location" : undefined} class="hover:text-ultramarine aria-[current=location]:text-ultramarine">{locale === "ko" ? "글" : "Stories"}</a>
+			<a href={`/${locale}/tags`} aria-current={onTags ? "location" : undefined} class="hover:text-ultramarine aria-[current=location]:text-ultramarine">{locale === "ko" ? "태그" : "Tags"}</a>
+			<div class="flex items-center gap-1 border-l border-line pl-2 sm:gap-3 sm:pl-5">
 				<LanguageSwitcher locale={locale} options={languageOptions} />
 				<ThemeToggle />
 			</div>
-		</nav>
+		</div>
+	</nav>
 </header>
-
-<script>
-	const setupHeaderState = () => {
-		const header = document.querySelector(
-			"[data-site-header]",
-		) as HTMLElement | null;
-
-		if (!header) return;
-
-		const updateHeaderState = () => {
-			header.dataset.scrolled = window.scrollY > 16 ? "true" : "false";
-		};
-
-		// Avoid duplicate listeners when navigating between pages.
-		document.removeEventListener("scroll", updateHeaderState);
-		document.addEventListener("scroll", updateHeaderState, { passive: true });
-
-		updateHeaderState();
-	};
-
-	document.addEventListener("astro:page-load", setupHeaderState);
-</script>

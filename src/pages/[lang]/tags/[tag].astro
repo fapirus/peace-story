@@ -55,11 +55,11 @@ const emptyText =
 ---
 
 <Layout locale={locale} title={headingText}>
-	<main class="mx-auto my-8 flex flex-col gap-4 max-sm:px-4 sm:max-w-sm md:max-w-xl lg:max-w-3xl">
-		<header class="text-center">
-			<p class="text-sm uppercase tracking-[0.35em] text-foreground/50">
+	<main class="story-width my-14 flex flex-col gap-6">
+		<header class="border-b border-ultramarine pb-5">
+			<h1 class="text-3xl font-semibold tracking-tight text-ultramarine">
 				{headingText}
-			</p>
+			</h1>
 		</header>
 
 		{posts.length === 0 ? (

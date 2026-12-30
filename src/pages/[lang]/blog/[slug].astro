@@ -3,6 +3,7 @@ import { getCollection, type CollectionEntry } from "astro:content";
 import { slide } from "astro:transitions";
 import Layout from "@/layouts/Layout.astro";
 import PostTags from "@/components/PostTags.astro";
+import { resolveCover } from "@/utils/cover";
 import PostCoverImage from "@/components/PostCoverImage.astro";
 import PostInfo from "@/components/PostInfo.astro";
 import type { MarkdownHeading } from "astro";
@@ -66,13 +67,14 @@ type Props = {
 const { blog, headings, translations } = Astro.props;
 const { Content } = await blog.render();
 
-const { title, excerpt, coverImage, publishedDate, tags, author, avatar } =
+const { title, excerpt, publishedDate, tags, author, avatar } =
 	blog.data;
 
 const wordCount = blog.body.split(/\s+/).length;
 
+const coverImage = resolveCover(blog.data);
 const coverImageURL =
-	typeof coverImage === "string" ? coverImage : coverImage?.src;
+	typeof coverImage === "string" ? coverImage : coverImage.src;
 ---
 
 <Layout
@@ -86,12 +88,12 @@ const coverImageURL =
 	<main
 		id="main-content"
 		transition:animate={slide({ duration: "0.4s" })}
-		class="mx-auto"
+		class="mt-10 w-full"
 	>
 		<article>
 			<PostCoverImage coverImage={coverImage} />
 			<div
-				class="mx-auto my-3 max-sm:w-sm sm:max-w-sm md:max-w-xl lg:max-w-3xl"
+				class="story-width my-10 max-w-3xl [&>div]:justify-center"
 			>
 				<h1
 					class="text-center text-xl font-semibold md:text-3xl lg:text-4xl"
@@ -108,12 +110,12 @@ const coverImageURL =
 				<PostTags tags={tags} locale={blog.data.locale} />
 			</div>
 			<div
-				class="relative mx-auto my-10 grid max-w-7xl grid-cols-1 gap-2 xl:grid-cols-[1fr_minmax(auto,auto)_1fr]"
+				class="relative mx-auto my-10 grid max-w-7xl grid-cols-1 gap-2 xl:grid-cols-[1fr_46rem_1fr]"
 			>
-				<TableOfContents headings={headings} />
-				<div>
+				<TableOfContents locale={blog.data.locale} headings={headings} />
+				<div class="min-w-0">
 					<div
-						class="prose text-muted prose-headings:text-foreground prose-a:text-blue-400 prose-img:rounded-lg prose-strong:text-foreground relative mx-auto mb-20 overflow-visible px-2 text-justify max-sm:w-sm sm:max-w-sm sm:px-0 md:max-w-xl lg:max-w-3xl"
+						class="prose prose-img:rounded-lg mx-auto mb-20 w-full max-w-[46rem] px-5 text-[1.0625rem] leading-[1.85] text-foreground"
 					>
 						<Content />
 					</div>

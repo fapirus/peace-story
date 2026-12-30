@@ -12,64 +12,65 @@
 }
 
 @font-face {
-	font-family: "Outfit", sans-serif;
+	font-family: "Outfit";
 	src: url("/fonts/outfit.woff2") format("woff2");
-	font-weight: normal;
-	font-style: normal;
-	font-display: swap;
-}
-
-@font-face {
-	font-family: "Island Moments";
-	src: url("/fonts/island-moments.woff2") format("woff2");
-	font-weight: 400;
-	font-style: normal;
-	font-style: normal;
+	font-weight: 100 900;
 	font-display: swap;
 }
 
 @theme {
-	/* Font Families */
-	--font-cursive: "Island Moments", cursive;
-
-	/* Base Colors */
-	--color-background: #ffffff;
-	--color-foreground: #050505;
-	--color-muted: #0a0a0a;
-	--color-code: #24292e;
-	--color-code-text: #f6f8fa;
-
-	/* Accent Colors */
-	--color-ultramarine: #3f00ff;
+	--font-sans: "Pretendard Variable", system-ui, sans-serif;
+	--font-display: "Outfit", "Pretendard Variable", system-ui, sans-serif;
+	--color-background: #faf9f6;
+	--color-foreground: #191d32;
+	--color-muted: #575e72;
+	--color-line: #dcdedf;
+	--color-ultramarine: #2535d5;
+	--color-code: #e9eaf5;
+	--color-code-text: #292e60;
 }
 
-@layer theme {
+@layer base {
 	.dark {
-		/* Base Colors */
-		--color-background: #050505;
-		--color-foreground: #fafafa;
-		--color-muted: #cacaca;
-		--color-code: #f6f8fa;
-		--color-code-text: #24292e;
-
-		/* Accent Colors */
-		--color-ultramarine: #3f00ff;
+		color-scheme: dark;
+		--color-background: #101426;
+		--color-foreground: #f6f5ee;
+		--color-muted: #b2bad0;
+		--color-line: #343b55;
+		--color-ultramarine: #99adff;
+		--color-code: #252c48;
+		--color-code-text: #d6daff;
 	}
+
+	body {
+		font-family: var(--font-sans);
+		letter-spacing: -0.012em;
+		overflow-wrap: anywhere;
+	}
+
+	:lang(ko) { word-break: keep-all; }
+	:focus-visible { outline: 2px solid var(--color-ultramarine); outline-offset: 4px; }
+	::selection { background: var(--color-ultramarine); color: var(--color-background); }
+	button { cursor: pointer; }
+	[id] { scroll-margin-top: 6rem; }
 }
 
-body {
-	font-family: "Pretendard Variable", Pretendard, "Outfit", "Inter", -apple-system,
-		BlinkMacSystemFont, "Segoe UI", sans-serif;
+@layer components {
+	.story-width { width: min(100% - 2.5rem, 58rem); margin-inline: auto; }
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-	font-family: "Pretendard Variable", Pretendard, "Outfit", "Inter", -apple-system,
-		BlinkMacSystemFont, "Segoe UI", sans-serif;
+.prose {
+	--tw-prose-body: var(--color-foreground);
+	--tw-prose-code: var(--color-code-text);
+	--tw-prose-headings: var(--color-foreground);
+	--tw-prose-bold: var(--color-foreground);
+	--tw-prose-quotes: var(--color-foreground);
+	--tw-prose-links: var(--color-ultramarine);
+	--tw-prose-bullets: var(--color-ultramarine);
+	--tw-prose-quote-borders: var(--color-ultramarine);
+	--tw-prose-counters: var(--color-muted);
+	--tw-prose-th-borders: var(--color-muted);
+	--tw-prose-td-borders: var(--color-line);
 }
 
 .info-list > *:not(:last-child)::after {

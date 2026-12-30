@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1144 288" fill="none" stroke="currentColor">
+  <!-- Cap height 60, x-height 110, baseline 210, descender 256. -->
+  <g stroke-width="1" opacity=".46">
+    <path d="M7 60H1126M24 110H1140M5 210H1135M42 18V249M603 27V228M1102 31V263"/>
+    <path d="M11 58.7 337 60.7M556 111.5 936 109.5M358 209 1116 211.4M43.7 44 41 224" opacity=".6"/>
+    <path d="M12 144H173M728 77H815M968 256H1126M979.09 69 1071.4 250M1119.23 76 1020.9 270"/>
+  </g>
+  <g opacity=".29" stroke-width=".9">
+    <path d="M100 37V171M24 102H162M149 160H259M201 90V232M338 160H597M528 92V221M843 160H948M869 81V234M683 40V228M18 183H127M355 88V230M939 86V227" stroke-dasharray="14 5 2 5"/>
+    <circle cx="201" cy="160" r="50"/>
+    <circle cx="528" cy="160" r="50"/>
+    <path d="M819 97V223M919 97V223"/>
+    <circle cx="100" cy="102" r="42"/>
+    <path d="M617 135H750M145 216 253 108M639 76V113M734 149V197M767 51V221"/>
+  </g>
+  <g stroke-width="1.4" opacity=".76">
+    <path d="M33 30H51M1093 256H1111M1093 38H1111M596 41H610M94 102H106M100 96V108M522 160H534M528 154V166M195 160H207M201 154V166M864 160H874M869 155V165M34 210H50M42 202V218"/>
+  </g>
+  <!-- Single-stroke lettering. The second, lighter pass suggests a pencil edge. -->
+  <g id="story-letters" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M42 210V60H100a42 42 0 0 1 0 84H42"/>
+    <path id="story-e" d="M151 160H251a50 50 0 1 0-9 29"/>
+    <path d="M276 127C296 99 355 104 355 144V210M355 146C326 146 268 143 268 181C268 226 344 216 355 175"/>
+    <path d="M464 127a50 50 0 1 0 0 66"/>
+    <use href="#story-e" x="327"/>
+    <path d="M727 81C709 51 639 51 639 95C639 139 734 121 734 171C734 217 656 224 632 187"/>
+    <path d="M767 77V181Q767 219 806 207M746 110H804"/>
+    <circle cx="869" cy="160" r="50"/>
+    <path d="M939 210V110M939 157Q946 110 986 110M1000 110 1051 210M1102 110 1028 256"/>
+  </g>
+  <use href="#story-letters" transform="translate(1.4 .9)" stroke-width="1.2" opacity=".26"/>
+</svg>

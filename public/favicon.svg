@@ -1,10 +1,11 @@
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-<circle cx="12" cy="12" r="12" fill="url(#paint0_linear_1_3)"/>
-<defs>
-<linearGradient id="paint0_linear_1_3" x1="12" y1="0" x2="12" y2="24" gradientUnits="userSpaceOnUse">
-<stop stop-color="#9CECFB"/>
-<stop offset="0.5" stop-color="#65C7F7" stop-opacity="0.9"/>
-<stop offset="1" stop-color="#0052D4" stop-opacity="0.8"/>
-</linearGradient>
-</defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="wash" x2="0.22" y2="1">
+      <stop stop-color="#ff919e"/>
+      <stop offset=".32" stop-color="#e7bdda"/>
+      <stop offset=".6" stop-color="#83d6ff"/>
+      <stop offset="1" stop-color="#354fec"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="26" height="26" fill="url(#wash)"/>
 </svg>

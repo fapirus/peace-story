@@ -1,0 +1,42 @@
+---
+import { SITE_DESCRIPTION, SITE_TITLE } from "@/constants";
+import Wordmark from "@/icons/wordmark.svg";
+---
+
+<section class="masthead text-ultramarine">
+	<h1>
+		<span class="sr-only">{SITE_TITLE}</span>
+		<Wordmark aria-hidden="true" class="block h-auto w-full" />
+	</h1>
+	<p class="pr-[3.7%] text-right font-display text-sm font-light sm:text-lg lg:text-xl">{SITE_DESCRIPTION}</p>
+</section>
+
+<style>
+	.masthead {
+		position: relative;
+		isolation: isolate;
+		margin-block: clamp(2rem, 5vw, 4rem);
+		padding-block: clamp(1rem, 2.4vw, 2rem);
+		stroke-width: 2.65;
+	}
+
+	h1 {
+		mask-image: url("/images/pencil-grain.png");
+	}
+
+	.masthead::before {
+		content: "";
+		position: absolute;
+		inset: -8% 0 -8% -5%;
+		z-index: -1;
+		background:
+			radial-gradient(ellipse 35% 37% at 21% 37%, #76dcff45, transparent),
+			radial-gradient(ellipse 38% 36% at 23% 64%, #ff8eaa42, transparent),
+			radial-gradient(ellipse 40% 48% at 38% 51%, #a8aeff2b, transparent);
+		mask-image: linear-gradient(to right, transparent, black 21%);
+	}
+
+	@media (max-width: 640px) {
+		.masthead { stroke-width: 3.6; }
+	}
+</style>

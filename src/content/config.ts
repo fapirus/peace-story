@@ -10,7 +10,7 @@ const postsCollection = defineCollection({
 	schema: ({ image }) =>
 		z.object({
 			title: z.string(),
-			coverImage: z.union([image(), z.string().url()]),
+			coverImage: z.union([image(), z.string().url()]).optional(),
 		tags: z.array(z.string()),
 		author: z.string(),
 		avatar: image(),

@@ -1,8 +1,8 @@
 ---
+import PostTags from "./PostTags.astro";
 import type { CollectionEntry } from "astro:content";
 import type { LocaleCode } from "@/i18n/config";
 import { getSlugSegment } from "@/utils/content";
-import { slugifyTag } from "@/utils/tags";
 
 type Props = {
 	blog: CollectionEntry<"blogs">;
@@ -10,7 +10,7 @@ type Props = {
 };
 
 const { blog, locale } = Astro.props;
-const { title, publishedDate, tags } = blog.data;
+const { title, publishedDate, tags, excerpt } = blog.data;
 const slugSegment = getSlugSegment(blog);
 
 const formattedDate = new Intl.DateTimeFormat(locale, {
@@ -20,40 +20,13 @@ const formattedDate = new Intl.DateTimeFormat(locale, {
 }).format(publishedDate);
 ---
 
-<article
-	class="group/article flex w-full items-start justify-between gap-4 transition-opacity duration-150 ease-in-out group-hover:opacity-45 hover:opacity-100"
->
-	<div class="flex-1">
-		<a
-			href={`/${locale}/blog/${slugSegment}`}
-			class="text-muted inline-block text-pretty"
-		>
-			<h2
-				class="decoration-ultramarine decoration-wavy decoration-2 underline-offset-2 group-hover/article:underline max-sm:text-sm dark:decoration-ultramarine"
-				set:html={title}
-			/>
-		</a>
-		{tags?.length > 0 && (
-			<ul class="mt-2 flex flex-wrap gap-1 text-[0.55rem] uppercase tracking-[0.18em] text-muted/70">
-				{tags.slice(0, 3).map((tag) => (
-					<li>
-						<a
-							href={`/${locale}/tags/${slugifyTag(tag)}`}
-							class="rounded-full border border-foreground/5 bg-foreground/[0.03] px-2 py-0.5 text-foreground/60 transition hover:border-ultramarine/30 hover:bg-ultramarine/5 hover:text-foreground"
-						>
-							#{tag}
-						</a>
-					</li>
-				))}
-				{tags.length > 3 && (
-					<li class="rounded-full border border-foreground/5 bg-background/90 px-2 py-0.5 text-[0.55rem] text-muted/60">
-						+{tags.length - 3}
-					</li>
-				)}
-			</ul>
-		)}
+<article class="py-8">
+	<div class="flex flex-col-reverse gap-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+		<h2 class="text-xl font-semibold tracking-tight sm:text-2xl">
+			<a class="hover:text-ultramarine" href={`/${locale}/blog/${slugSegment}`}>{title}</a>
+		</h2>
+		<time datetime={publishedDate.toISOString()} class="shrink-0 text-sm tabular-nums text-muted">{formattedDate}</time>
 	</div>
-	<p class="text-muted text-sm whitespace-nowrap">
-		{formattedDate}
-	</p>
+	{excerpt && <p class="mt-2 max-w-2xl leading-relaxed text-muted">{excerpt}</p>}
+	<PostTags tags={tags} locale={locale} />
 </article>

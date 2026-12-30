@@ -7,14 +7,14 @@ import {
 } from "@/constants";
 
 interface Props {
-	coverImage: CollectionEntry<"blogs">["data"]["coverImage"];
+	coverImage: NonNullable<CollectionEntry<"blogs">["data"]["coverImage"]>;
 }
 
 const { coverImage } = Astro.props;
 
 const commonImageProps = {
-	alt: "Blog cover image",
-	class: "mb-4 aspect-[4/2] w-5xl max-w-full rounded-lg object-cover shadow-xl max-sm:w-sm",
+	alt: "",
+	class: "mb-4 aspect-[4/2] story-width rounded-lg object-cover",
 	fetchpriority: "high" as const,
 	loading: "eager" as const,
 };
