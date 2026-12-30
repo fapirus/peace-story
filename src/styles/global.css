@@ -19,6 +19,8 @@
 }
 
 @theme {
+	--breakpoint-wide: 88rem;
+	--container-story: 58rem;
 	--font-sans: "Pretendard Variable", system-ui, sans-serif;
 	--font-display: "Outfit", "Pretendard Variable", system-ui, sans-serif;
 	--color-background: #faf9f6;
@@ -56,49 +58,13 @@
 }
 
 @layer components {
-	.story-width { width: min(100% - 2.5rem, 58rem); margin-inline: auto; }
+	.story-width { width: min(100% - 2.5rem, var(--container-story)); margin-inline: auto; }
 }
 
-.prose {
-	--tw-prose-body: var(--color-foreground);
-	--tw-prose-code: var(--color-code-text);
-	--tw-prose-headings: var(--color-foreground);
-	--tw-prose-bold: var(--color-foreground);
-	--tw-prose-quotes: var(--color-foreground);
-	--tw-prose-links: var(--color-ultramarine);
-	--tw-prose-bullets: var(--color-ultramarine);
-	--tw-prose-quote-borders: var(--color-ultramarine);
-	--tw-prose-counters: var(--color-muted);
-	--tw-prose-th-borders: var(--color-muted);
-	--tw-prose-td-borders: var(--color-line);
-}
-
-.info-list > *:not(:last-child)::after {
-	content: "|";
-	color: #aaaaaa;
-}
-
-.prose p > code,
-.prose li > code,
-.prose td > code,
-.prose th > code,
-.prose blockquote > code,
-.prose strong > code {
-	background-color: var(--color-code);
-	color: var(--color-code-text);
-	padding: 0.2rem 0.4rem;
-	margin: 0 0.2rem;
-	border-radius: 0.375rem;
-}
-
-/* Shiki Theming */
-.dark {
-	.astro-code,
-	.astro-code span {
-		color: var(--shiki-dark) !important;
-		background-color: var(--shiki-dark-bg) !important;
-		font-style: var(--shiki-dark-font-style) !important;
-		font-weight: var(--shiki-dark-font-weight) !important;
-		text-decoration: var(--shiki-dark-text-decoration) !important;
+@media (prefers-reduced-motion: reduce) {
+	::view-transition-group(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation: none !important;
 	}
 }

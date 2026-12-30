@@ -1,6 +1,9 @@
 ---
 import { getCollection, type CollectionEntry } from "astro:content";
 import { slide } from "astro:transitions";
+import MarkdownPre from "@/components/MarkdownPre.astro";
+import MarkdownTable from "@/components/MarkdownTable.astro";
+import "@/styles/article.css";
 import Layout from "@/layouts/Layout.astro";
 import PostTags from "@/components/PostTags.astro";
 import { resolveCover } from "@/utils/cover";
@@ -8,6 +11,7 @@ import PostCoverImage from "@/components/PostCoverImage.astro";
 import PostInfo from "@/components/PostInfo.astro";
 import type { MarkdownHeading } from "astro";
 import TableOfContents from "@/components/TableOfContents.astro";
+import ArticleActions from "@/components/ArticleActions.astro";
 import ReadingIndicator from "@/components/ReadingIndicator.astro";
 import type { LocaleCode } from "@/i18n/config";
 import { getSlugSegment } from "@/utils/content";
@@ -70,7 +74,7 @@ const { Content } = await blog.render();
 const { title, excerpt, publishedDate, tags, author, avatar } =
 	blog.data;
 
-const wordCount = blog.body.split(/\s+/).length;
+const wordCount = blog.body.match(/\S+/g)?.length ?? 0;
 
 const coverImage = resolveCover(blog.data);
 const coverImageURL =
@@ -84,43 +88,41 @@ const coverImageURL =
 	locale={blog.data.locale}
 	translations={translations}
 >
-	<ReadingIndicator slot="reading-indicator" />
+	<ReadingIndicator slot="reading-indicator" locale={blog.data.locale} />
 	<main
 		id="main-content"
 		transition:animate={slide({ duration: "0.4s" })}
-		class="mt-10 w-full"
+		class="mt-6 w-full sm:mt-10"
 	>
 		<article>
-			<PostCoverImage coverImage={coverImage} />
+			<header>
+				<PostCoverImage coverImage={coverImage} />
+				<div class="story-width border-b border-line py-7 text-center sm:py-10">
+					<h1 class="text-balance text-[clamp(1.625rem,4vw,2.5rem)] font-medium leading-[1.32] tracking-[-.035em]">
+						{title}
+					</h1>
+					<PostInfo
+						avatar={avatar}
+						author={author}
+						publishedDate={publishedDate}
+						wordCount={wordCount}
+						locale={blog.data.locale}
+					/>
+					<PostTags tags={tags} locale={blog.data.locale} centered />
+				</div>
+			</header>
 			<div
-				class="story-width my-10 max-w-3xl [&>div]:justify-center"
-			>
-				<h1
-					class="text-center text-xl font-semibold md:text-3xl lg:text-4xl"
-				>
-					{blog.data.title}
-				</h1>
-				<PostInfo
-					avatar={avatar}
-					author={author}
-					publishedDate={publishedDate}
-					wordCount={wordCount}
-					locale={blog.data.locale}
-				/>
-				<PostTags tags={tags} locale={blog.data.locale} />
-			</div>
-			<div
-				class="relative mx-auto my-10 grid max-w-7xl grid-cols-1 gap-2 xl:grid-cols-[1fr_46rem_1fr]"
+				class="mx-auto mt-7 grid max-w-[92rem] grid-cols-1 gap-2 sm:mt-10 wide:grid-cols-[minmax(0,1fr)_var(--container-story)_minmax(0,1fr)]"
 			>
 				<TableOfContents locale={blog.data.locale} headings={headings} />
-				<div class="min-w-0">
-					<div
-						class="prose prose-img:rounded-lg mx-auto mb-20 w-full max-w-[46rem] px-5 text-[1.0625rem] leading-[1.85] text-foreground"
-					>
-						<Content />
-					</div>
+				<div
+					id="article-body" tabindex="-1"
+					class="prose story-body story-width min-w-0 max-w-none wide:col-start-2 wide:row-start-1 wide:w-full"
+				>
+					<Content components={{ pre: MarkdownPre, table: MarkdownTable }} />
 				</div>
 			</div>
+			<ArticleActions locale={blog.data.locale} />
 		</article>
 	</main>
 </Layout>

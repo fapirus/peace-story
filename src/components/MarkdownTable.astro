@@ -1,0 +1,7 @@
+---
+const label = Astro.params.lang === "ko" ? "표" : "Table";
+---
+
+<div class="table-scroll" role="group" aria-label={label} tabindex="0">
+	<table {...Astro.props}><slot /></table>
+</div>

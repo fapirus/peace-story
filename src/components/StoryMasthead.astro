@@ -20,6 +20,10 @@ import Wordmark from "@/icons/wordmark.svg";
 		stroke-width: 2.65;
 	}
 
+	:global(.dark) .masthead p {
+		color: color-mix(in srgb, var(--color-ultramarine) 60%, var(--color-foreground));
+	}
+
 	h1 {
 		mask-image: url("/images/pencil-grain.png");
 	}

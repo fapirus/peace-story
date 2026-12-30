@@ -1,0 +1,48 @@
+---
+const ko = Astro.params.lang === "ko";
+const language = Astro.props["data-language"];
+---
+
+<div class="code-block">
+	<div class="code-bar">
+		<span>{language === "plaintext" ? "" : language}</span>
+		<button
+			type="button"
+			hidden
+			data-copy-code
+			data-success={ko ? "복사 완료" : "Copied"}
+			data-error={ko ? "복사 실패" : "Copy failed"}
+		>
+			<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor">
+				<rect x="5.5" y="5.5" width="8" height="9" rx="1" />
+				<path d="M10.5 4V2.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1H4" />
+			</svg>
+			<span aria-live="polite">{ko ? "복사" : "Copy"}</span>
+		</button>
+	</div>
+	<pre {...Astro.props}><slot /></pre>
+</div>
+
+<script>
+	document.addEventListener("astro:page-load", () => {
+		if (!navigator.clipboard?.writeText) return;
+		for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy-code]")) {
+			const code = button.closest(".code-block")?.querySelector("pre code");
+			const label = button.querySelector("span");
+			if (!code || !label) continue;
+			const initial = label.textContent;
+			let timer: number;
+			button.hidden = false;
+			button.onclick = async () => {
+				try {
+					await navigator.clipboard.writeText(code.textContent ?? "");
+					label.textContent = button.dataset.success!;
+				} catch {
+					label.textContent = button.dataset.error!;
+				}
+				window.clearTimeout(timer);
+				timer = window.setTimeout(() => (label.textContent = initial), 1800);
+			};
+		}
+	});
+</script>

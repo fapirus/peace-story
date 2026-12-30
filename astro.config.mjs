@@ -25,7 +25,7 @@ export default defineConfig({
 			syntaxHighlight: 'shiki',
 			shikiConfig: {
 				themes: {
-					light: 'catppuccin-latte',
+					light: 'github-light',
 					dark: 'tokyo-night',
 				},
 			}

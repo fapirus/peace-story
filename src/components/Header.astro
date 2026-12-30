@@ -14,22 +14,29 @@ interface Props {
 const { locale, languageOptions } = Astro.props;
 
 const isBlogPage = Astro.url.pathname.includes("/blog/");
+const onStories = isBlogPage || Astro.url.pathname.replace(/\/$/, "") === `/${locale}`;
+const navLink = "inline-flex min-h-11 items-center underline-offset-8 hover:text-ultramarine aria-[current=location]:text-ultramarine aria-[current=location]:underline";
 const onTags = Astro.url.pathname.startsWith(`/${locale}/tags`);
 ---
 
 <header class="sticky top-0 z-40 border-b border-line bg-background">
-	{isBlogPage && <SkipToContent />}
+	<SkipToContent locale={locale} article={isBlogPage} />
+	<slot />
 	<nav class="story-width flex h-17 items-center justify-between sm:h-20">
-		<a href={`/${locale}`} aria-label={SITE_TITLE} class="flex items-center gap-2">
+		<a href={`/${locale}`} aria-label={SITE_TITLE} class="flex min-h-11 min-w-11 items-center gap-2">
 			<Logo />
 			<span class="font-display text-xl font-[320] tracking-[-.03em] max-[460px]:hidden">{SITE_TITLE}</span>
 		</a>
-		<div class="flex items-center gap-3 text-sm font-medium sm:gap-7 sm:text-base">
-			<a href={`/${locale}`} aria-current={!onTags ? "location" : undefined} class="hover:text-ultramarine aria-[current=location]:text-ultramarine">{locale === "ko" ? "글" : "Stories"}</a>
-			<a href={`/${locale}/tags`} aria-current={onTags ? "location" : undefined} class="hover:text-ultramarine aria-[current=location]:text-ultramarine">{locale === "ko" ? "태그" : "Tags"}</a>
-			<div class="flex items-center gap-1 border-l border-line pl-2 sm:gap-3 sm:pl-5">
+		<div class="flex items-center gap-4 text-sm font-normal sm:gap-7 sm:text-base">
+			<a href={`/${locale}`} aria-current={onStories ? "location" : undefined} class={navLink}>
+				{locale === "ko" ? "글" : "Stories"}
+			</a>
+			<a href={`/${locale}/tags`} aria-current={onTags ? "location" : undefined} class={navLink}>
+				{locale === "ko" ? "태그" : "Tags"}
+			</a>
+			<div class="flex items-center relative gap-1 pl-2 before:absolute before:left-0 before:h-4 before:border-l before:border-line sm:gap-3 sm:pl-5">
 				<LanguageSwitcher locale={locale} options={languageOptions} />
-				<ThemeToggle />
+				<ThemeToggle locale={locale} />
 			</div>
 		</div>
 	</nav>

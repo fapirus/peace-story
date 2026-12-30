@@ -2,70 +2,50 @@
 import Layout from "@/layouts/Layout.astro";
 import PostList from "@/components/PostList.astro";
 import { getCollection, type CollectionEntry } from "astro:content";
-import { slugifyTag } from "@/utils/tags";
-import type { LocaleCode } from "@/i18n/config";
-
-interface PathMeta {
-	label: string;
-	locale: LocaleCode;
-	slug: string;
-}
+import { groupByTag, postCount } from "@/utils/tags";
+import { SUPPORTED_LOCALES, type LocaleCode } from "@/i18n/config";
 
 export const getStaticPaths = async () => {
-	const posts = await getCollection("blogs");
-	const map = new Map<string, PathMeta>();
-
-	posts.forEach((post) => {
-		post.data.tags?.forEach((tag) => {
-			const slug = slugifyTag(tag);
-			const key = `${post.data.locale}:${slug}`;
-			if (!map.has(key)) {
-				map.set(key, {
-					label: tag,
-					locale: post.data.locale,
-					slug,
-				});
-			}
-		});
-	});
-
-	return Array.from(map.values()).map((entry) => ({
-		params: { lang: entry.locale, tag: entry.slug },
-		props: { tagLabel: entry.label, locale: entry.locale, slug: entry.slug },
+	const groups = groupByTag(await getCollection("blogs"));
+	return Array.from(groups.values(), ({ label, locale, slug, posts }) => ({
+		params: { lang: locale, tag: slug },
+		props: {
+			tagLabel: label,
+			locale,
+			posts,
+			translations: Object.fromEntries(
+				SUPPORTED_LOCALES.filter(({ code }) => groups.has(`${code}:${slug}`))
+					.map(({ code }) => [code, `/${code}/tags/${slug}`]),
+			),
+		},
 	}));
 };
 
 type Props = {
+	translations: Partial<Record<LocaleCode, string>>;
 	tagLabel: string;
 	locale: LocaleCode;
-	slug: string;
+	posts: CollectionEntry<"blogs">[];
 };
 
-const { tagLabel, locale, slug } = Astro.props;
-
-const posts = (await getCollection("blogs"))
-	.filter((entry) => entry.data.locale === locale)
-	.filter((entry) => entry.data.tags?.some((tag) => slugifyTag(tag) === slug));
-
-const headingText = locale === "ko" ? `${tagLabel} 태그` : `Tag: ${tagLabel}`;
-const emptyText =
-	locale === "ko"
-		? "이 태그로 작성된 글이 아직 없습니다."
-		: "No posts have been published with this tag yet.";
+const { tagLabel, locale, posts, translations } = Astro.props;
+const headingText = `#${tagLabel}`;
 ---
 
-<Layout locale={locale} title={headingText}>
-	<main class="story-width my-14 flex flex-col gap-6">
+<Layout locale={locale} title={headingText} translations={translations} languageFallback="tags">
+	<main id="main-content" tabindex="-1" class="story-width my-10">
 		<header class="border-b border-ultramarine pb-5">
-			<h1 class="text-3xl font-semibold tracking-tight text-ultramarine">
-				{headingText}
-			</h1>
+			<a href={`/${locale}/tags`} class="mb-3 inline-flex min-h-11 items-center gap-2 text-sm text-muted hover:text-ultramarine">
+				<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+					<path d="M14 8H2m5-5L2 8l5 5" />
+				</svg>
+				{locale === "ko" ? "전체 태그" : "All tags"}
+			</a>
+			<div class="flex items-baseline justify-between gap-4">
+				<h1 class="min-w-0 text-2xl break-all font-medium tracking-tight text-ultramarine sm:text-3xl">{headingText}</h1>
+				<span class="shrink-0 text-sm tabular-nums text-muted">{postCount(posts.length, locale)}</span>
+			</div>
 		</header>
-
-		{posts.length === 0 ? (
-			<p class="text-center text-sm text-muted">{emptyText}</p>
-		) : (
-			<PostList blogs={posts} locale={locale} />
-		)}
+		<PostList blogs={posts} locale={locale} />
 	</main>
 </Layout>

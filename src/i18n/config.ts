@@ -8,6 +8,7 @@ export type LanguageOption = {
 	code: LocaleCode;
 	label: string;
 	href: string;
+	fallback?: "home" | "tags";
 };
 
 export const DEFAULT_LOCALE: LocaleCode = "ko";

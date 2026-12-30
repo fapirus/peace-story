@@ -2,7 +2,7 @@
 import Layout from "@/layouts/Layout.astro";
 import { getCollection } from "astro:content";
 import { resolveLocale, SUPPORTED_LOCALES } from "@/i18n/config";
-import { slugifyTag } from "@/utils/tags";
+import { groupByTag, postCount } from "@/utils/tags";
 
 export const getStaticPaths = () =>
 	SUPPORTED_LOCALES.map(({ code }) => ({
@@ -15,28 +15,8 @@ const posts = (await getCollection("blogs")).filter(
 	(entry) => entry.data.locale === locale,
 );
 
-const tagsMap = new Map<string, { label: string; count: number }>();
-
-posts.forEach((post) => {
-	post.data.tags?.forEach((tag) => {
-		const slug = slugifyTag(tag);
-		const key = `${locale}:${slug}`;
-		const current = tagsMap.get(key);
-		if (current) {
-			current.count += 1;
-		} else {
-			tagsMap.set(key, { label: tag, count: 1 });
-		}
-	});
-});
-
-const tags = Array.from(tagsMap.entries())
-	.map(([key, value]) => ({
-		slug: key.split(":")[1],
-		label: value.label,
-		count: value.count,
-	}))
-	.sort((a, b) => a.label.localeCompare(b.label));
+const tags = Array.from(groupByTag(posts).values())
+	.sort((a, b) => a.label.localeCompare(b.label, locale, { numeric: true }));
 
 const headingText = locale === "ko" ? "태그" : "Tags";
 const description =
@@ -45,8 +25,8 @@ const description =
 		: "Browse every tag to jump into topics quickly.";
 ---
 
-<Layout locale={locale} title={headingText}>
-	<main class="story-width my-14 flex flex-col gap-6">
+<Layout locale={locale} title={headingText} languageFallback="tags">
+	<main id="main-content" tabindex="-1" class="story-width my-14 flex flex-col gap-6">
 		<header class="border-b border-ultramarine pb-5">
 			<h1 class="text-3xl font-semibold tracking-tight text-ultramarine">
 				{headingText}
@@ -61,16 +41,16 @@ const description =
 					: "No tags have been published yet."}
 			</p>
 		) : (
-			<ul class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+			<ul class="grid grid-cols-1 gap-x-6 sm:grid-cols-2">
 				{tags.map((tag) => (
-					<li>
+					<li class="min-w-0">
 						<a
 							href={`/${locale}/tags/${tag.slug}`}
-							class="flex items-center justify-between border-b border-line px-2 py-4 hover:border-ultramarine hover:bg-ultramarine/5"
+							class="flex h-full items-center justify-between gap-4 border-b border-line px-2 py-4 hover:border-ultramarine hover:bg-ultramarine/5"
 						>
-							<span class="font-semibold text-foreground">#{tag.label}</span>
-							<span class="text-muted text-xs">
-								{locale === "ko" ? `${tag.count}개의 글` : `${tag.count} posts`}
+							<span class="min-w-0 font-medium break-all text-foreground">#{tag.label}</span>
+							<span class="shrink-0 whitespace-nowrap text-sm tabular-nums text-muted">
+								{postCount(tag.posts.length, locale)}
 							</span>
 						</a>
 					</li>

@@ -1,5 +1,5 @@
 ---
-import type { LanguageOption, LocaleCode } from "@/i18n/config";
+import { LOCALE_LABEL_MAP, type LanguageOption, type LocaleCode } from "@/i18n/config";
 
 interface Props {
 	locale: LocaleCode;
@@ -7,246 +7,68 @@ interface Props {
 }
 
 const { locale, options } = Astro.props;
-
-const menuId = `language-menu-${locale}`;
-const labelId = `language-label-${locale}`;
+const label = locale === "ko" ? "언어 선택" : "Select language";
+const notes = locale === "ko"
+	? { home: "번역 없음 · 글 목록으로", tags: "같은 태그 없음 · 태그 목록으로" }
+	: { home: "No translation · All stories", tags: "Tag unavailable · All tags" };
 ---
 
-<div class="relative group/lang" data-language-switcher>
-	<button
-		type="button"
-		data-language-toggle
-		aria-haspopup="menu"
-		aria-expanded="false"
-		aria-controls={menuId}
-		id={`language-toggle-${locale}`}
-		class="group flex items-center gap-2 rounded-full border border-foreground/20 bg-background/70 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-foreground/65 transition hover:border-foreground/50 hover:text-foreground"
+<details class="group relative" data-language-switcher>
+	<summary
+		aria-label={`${locale.toUpperCase()} · ${label}, ${LOCALE_LABEL_MAP[locale]}`}
+		class="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center gap-1.5 font-display text-sm font-normal tracking-wide hover:text-ultramarine group-open:text-ultramarine [&::-webkit-details-marker]:hidden"
 	>
-		<svg
-			class="h-3.5 w-3.5 text-foreground/60 group-hover:text-foreground"
-			viewBox="0 0 20 20"
-			fill="none"
-			aria-hidden="true"
-		>
-			<path
-				d="M10 1.667c-4.6 0-8.333 3.733-8.333 8.333s3.733 8.333 8.333 8.333 8.333-3.733 8.333-8.333S14.6 1.667 10 1.667Zm0 0c1.367 1.733 2.083 4.233 2.083 8.333 0 4.1-.716 6.6-2.083 8.333m0-16.666C8.633 3.033 7.917 5.533 7.917 9.633c0 4.1.716 6.6 2.083 8.333m-6.25-12.5h12.5m-12.5 8.334h12.5"
-				stroke="currentColor"
-				stroke-width="1.2"
-				stroke-linecap="round"
-				stroke-linejoin="round"
-			/>
+		{locale.toUpperCase()}
+		<svg class="size-3 group-open:rotate-180" aria-hidden="true" viewBox="0 0 12 12" fill="none">
+			<path d="m1.5 4 4.5 4 4.5-4" stroke="currentColor" stroke-width="1.2" />
 		</svg>
-		<span class="text-[0.7rem] tracking-wider text-foreground/60 group-hover:text-foreground">
-			{locale.toUpperCase()}
-		</span>
-		<svg
-			class="h-3 w-3 text-foreground/40 transition group-data-[open=true]/lang:rotate-180"
-			viewBox="0 0 12 12"
-			fill="none"
-			aria-hidden="true"
-		>
-			<path
-				d="M3 4.5 6 7.5 9 4.5"
-				stroke="currentColor"
-				stroke-width="1.5"
-				stroke-linecap="round"
-				stroke-linejoin="round"
-			/>
-		</svg>
-	</button>
-	<div
-		data-language-menu
-		data-open="false"
-		id={menuId}
-		role="menu"
-		aria-labelledby={labelId}
-		class="group/menu pointer-events-none invisible absolute right-0 z-50 mt-3 w-48 -translate-y-1 rounded-2xl border border-foreground/10 bg-background/98 p-3 opacity-0 shadow-xl ring-1 ring-foreground/5 transition-all duration-200 data-[open=true]:pointer-events-auto data-[open=true]:visible data-[open=true]:translate-y-0 data-[open=true]:opacity-100 dark:border-foreground/20"
-	>
-		<p
-			id={labelId}
-			class="px-2 pb-2 text-[0.6rem] font-semibold uppercase tracking-[0.35em] text-foreground/60"
-		>
-			Language
-		</p>
-		<ul class="space-y-1" role="none">
-			{options.map((option) => (
-				<li role="none">
-					<button
-						type="button"
-						data-language-option
-						data-href={option.href}
-						data-locale={option.code}
-						role="menuitemradio"
-						tabindex="-1"
-						aria-checked={option.code === locale}
-						class={`flex w-full items-center justify-between rounded-xl border px-3 py-2 text-left text-[0.7rem] font-medium uppercase tracking-wide transition ${
-							option.code === locale
-								? "border-ultramarine/40 bg-ultramarine/10 text-foreground"
-								: "border-transparent text-foreground/70 hover:border-foreground/20 hover:bg-foreground/10"
-						}`}
-					>
-						<span>{option.label}</span>
-						{option.code === locale && (
-							<span class="h-2 w-2 rounded-full bg-ultramarine"></span>
-						)}
-					</button>
-				</li>
-			))}
-		</ul>
-	</div>
-</div>
+	</summary>
+	<ul class="absolute right-0 top-full mt-1 max-h-[min(60svh,24rem)] w-max min-w-36 max-w-[70vw] divide-y divide-line overflow-auto border border-line border-t-ultramarine bg-background px-4 text-sm font-normal shadow-sm">
+		{options.map(({ code, label, href, fallback }) => (
+			<li>
+				{code === locale ? (
+					<span lang={code} aria-current="true" class="flex min-h-11 items-center justify-between gap-5 text-ultramarine">
+						{label}
+						<svg width="14" height="12" aria-hidden="true" viewBox="0 0 14 12" fill="none">
+							<path d="m1 6 4 4 8-9" stroke="currentColor" stroke-width="1.25" />
+						</svg>
+					</span>
+				) : (
+					<a href={href} hreflang={code} class="flex min-h-11 flex-col justify-center py-2 hover:text-ultramarine focus-visible:-outline-offset-2">
+						<span lang={code}>{label}</span>
+						{fallback && <span class="mt-1 text-xs text-muted">{notes[fallback]}</span>}
+					</a>
+				)}
+			</li>
+		))}
+	</ul>
+</details>
 
 <script>
-	let cleanupLanguageSwitcher: (() => void) | null = null;
-
-	const setupLanguageSwitcher = () => {
-		cleanupLanguageSwitcher?.();
-		const wrapper = document.querySelector(
-			"[data-language-switcher]",
-		) as HTMLElement | null;
-		const toggle = wrapper?.querySelector<HTMLButtonElement>(
-			"[data-language-toggle]",
-		);
-		const menu = wrapper?.querySelector<HTMLElement>(
-			"[data-language-menu]",
-		);
-		const options = wrapper?.querySelectorAll<HTMLButtonElement>(
-			"[data-language-option]",
-		);
-
-		if (
-			!wrapper ||
-			!toggle ||
-			!menu ||
-			!options?.length ||
-			wrapper.dataset.bound === "true"
-		)
-			return;
-
-		const optionButtons = Array.from(options);
-
-		const focusOption = (index: number) => {
-			if (!optionButtons.length) return;
-			const normalizedIndex = (index + optionButtons.length) % optionButtons.length;
-			optionButtons[normalizedIndex]?.focus();
-		};
-
-		const setOpen = (open: boolean) => {
-			menu.dataset.open = open ? "true" : "false";
-			toggle.setAttribute("aria-expanded", open ? "true" : "false");
-			wrapper.dataset.open = open ? "true" : "false";
-			if (open) {
-				requestAnimationFrame(() => {
-					const activeOption =
-						(optionButtons.find((button) =>
-							button.getAttribute("aria-checked") === "true",
-						) ?? optionButtons[0]);
-					activeOption?.focus();
-				});
-			} else {
-				requestAnimationFrame(() => toggle.focus());
-			}
-		};
-
-		const handleDocumentClick = (event: MouseEvent) => {
-			if (!wrapper.contains(event.target as Node)) {
-				setOpen(false);
-			}
-		};
-
-		const handleDocumentKeyDown = (event: KeyboardEvent) => {
-			if (event.key === "Escape") setOpen(false);
-		};
-
-		const handleToggleKeyDown = (event: KeyboardEvent) => {
-			if (event.key === "ArrowDown" || event.key === "Enter" || event.key === " ") {
-				event.preventDefault();
-				setOpen(true);
-			}
-		};
-
-		const handleMenuKeyDown = (event: KeyboardEvent) => {
-			const currentIndex = optionButtons.indexOf(
-				event.target as HTMLButtonElement,
-			);
-			const baseIndex = currentIndex === -1 ? 0 : currentIndex;
-			switch (event.key) {
-				case "ArrowDown": {
-					event.preventDefault();
-					focusOption(baseIndex + 1);
-					break;
-				}
-				case "ArrowUp": {
-					event.preventDefault();
-					focusOption(baseIndex - 1);
-					break;
-				}
-				case "Home": {
-					event.preventDefault();
-					focusOption(0);
-					break;
-				}
-				case "End": {
-					event.preventDefault();
-					focusOption(optionButtons.length - 1);
-					break;
-				}
-				case "Tab": {
-					setOpen(false);
-					break;
-				}
-				case "Enter":
-				case " ": {
-					event.preventDefault();
-					(event.target as HTMLButtonElement)?.click();
-					break;
-				}
-			}
-		};
-
-		const handleOptionClick = (event: MouseEvent) => {
-			const button = event.currentTarget as HTMLButtonElement | null;
-			if (!button) return;
-			const href = button.dataset.href;
-			if (!href) return;
-			setOpen(false);
-			window.location.assign(href);
-		};
-
-		wrapper.dataset.bound = "true";
-		const handleToggleClick = (event: MouseEvent) => {
-			event.preventDefault();
-			const nextState = menu.dataset.open !== "true";
-			setOpen(nextState);
-		};
-
-		toggle.addEventListener("click", handleToggleClick);
-		toggle.addEventListener("keydown", handleToggleKeyDown);
-		menu.addEventListener("keydown", handleMenuKeyDown);
-		document.addEventListener("click", handleDocumentClick);
-		document.addEventListener("keydown", handleDocumentKeyDown);
-		optionButtons.forEach((button) =>
-			button.addEventListener("click", handleOptionClick),
-		);
-
-		cleanupLanguageSwitcher = () => {
-			toggle.removeEventListener("click", handleToggleClick);
-			toggle.removeEventListener("keydown", handleToggleKeyDown);
-			menu.removeEventListener("keydown", handleMenuKeyDown);
-			document.removeEventListener("click", handleDocumentClick);
-			document.removeEventListener("keydown", handleDocumentKeyDown);
-			optionButtons.forEach((button) =>
-				button.removeEventListener("click", handleOptionClick),
-			);
-			wrapper.dataset.bound = "false";
-		};
+	// Document listeners survive Astro page swaps. Always resolve the current header.
+	const selector = "details[data-language-switcher]";
+	const closeOutside = (event: Event) => {
+		const menu = document.querySelector<HTMLDetailsElement>(selector + "[open]");
+		if (menu && !menu.contains(event.target as Node)) menu.open = false;
 	};
-
-	document.addEventListener("astro:beforeunload", () => {
-		cleanupLanguageSwitcher?.();
-		cleanupLanguageSwitcher = null;
+	document.addEventListener("click", closeOutside);
+	document.addEventListener("focusin", closeOutside);
+	document.addEventListener("keydown", (event) => {
+		const menu = event.target instanceof Element
+			? event.target.closest<HTMLDetailsElement>(selector)
+			: null;
+		if (!menu) return;
+		if (event.key === "Escape" && menu.open) {
+			menu.open = false;
+			menu.querySelector("summary")?.focus();
+			return;
+		}
+		if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+		event.preventDefault();
+		menu.open = true;
+		const links = Array.from(menu.querySelectorAll("a"));
+		const index = links.findIndex((link) => link === event.target);
+		const next = event.key === "ArrowDown" ? index + 1 : (index < 0 ? -1 : index - 1);
+		links.at(next % links.length)?.focus();
 	});
-
-	document.removeEventListener("astro:page-load", setupLanguageSwitcher);
-	document.addEventListener("astro:page-load", setupLanguageSwitcher);
 </script>

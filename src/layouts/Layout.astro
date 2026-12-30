@@ -19,6 +19,7 @@ interface Props {
 	description?: string;
 	image?: string;
 	locale?: LocaleCode;
+	languageFallback?: "home" | "tags";
 	translations?: Partial<Record<LocaleCode, string>>;
 }
 
@@ -27,7 +28,8 @@ const {
 	description = SITE_DESCRIPTION,
 	image = SITE_OG_IMAGE_PATH,
 	locale = DEFAULT_LOCALE,
-	translations = {},
+	translations,
+	languageFallback = "home",
 } = Astro.props;
 
 const title = pageTitle ? `${pageTitle} | ${SITE_TITLE}` : SITE_TITLE;
@@ -36,7 +38,8 @@ const languageOptions: LanguageOption[] = SUPPORTED_LOCALES.map(
 	({ code, label }) => ({
 		code,
 		label,
-		href: translations[code] ?? `/${code}`,
+		href: translations?.[code] ?? (languageFallback === "tags" ? `/${code}/tags` : `/${code}`),
+		fallback: translations && !translations[code] ? languageFallback : undefined,
 	}),
 );
 ---
@@ -118,13 +121,14 @@ const languageOptions: LanguageOption[] = SUPPORTED_LOCALES.map(
 		<!-- ASTRO CLIENT ROUTER -->
 		<ClientRouter />
 	</head>
-	<body class="bg-background text-foreground flex min-h-svh flex-col">
-		<slot name="reading-indicator" />
-		<Header locale={locale} languageOptions={languageOptions} />
+	<body id="page-top" class="bg-background text-foreground flex min-h-svh flex-col">
+		<Header locale={locale} languageOptions={languageOptions}>
+			<slot name="reading-indicator" />
+		</Header>
 		<slot />
 		<footer class="story-width mt-auto flex items-center justify-between border-t border-line py-7 text-sm text-muted">
 			<span>© Nuripeace</span>
-			<a href="/rss.xml" class="inline-flex items-center gap-2 hover:text-ultramarine">
+			<a href="/rss.xml" class="inline-flex min-h-8 items-center gap-2 hover:text-ultramarine">
 				<svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
 					<circle cx="4" cy="16" r="1" /><path d="M3 9a8 8 0 0 1 8 8M3 3a14 14 0 0 1 14 14" />
 				</svg>RSS

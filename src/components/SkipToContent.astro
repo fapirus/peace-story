@@ -1,6 +1,17 @@
+---
+import type { LocaleCode } from "@/i18n/config";
+
+interface Props {
+	locale: LocaleCode;
+	article: boolean;
+}
+
+const { locale, article } = Astro.props;
+---
+
 <a
-	href="#main-content"
-	class="bg-foreground text-background absolute left-0 m-3 -translate-y-16 p-3 opacity-0 transition focus:translate-y-0 focus:opacity-100"
+	href={article ? "#article-body" : "#main-content"}
+	class="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-2 focus:z-50 focus:bg-foreground focus:p-3 focus:text-background"
 >
-	Skip Navigation
+	{locale === "ko" ? "본문 바로가기" : "Skip to content"}
 </a>

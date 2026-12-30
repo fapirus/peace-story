@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { formatPostDate } from "@/utils/content";
 import { Image } from "astro:assets";
 import type { LocaleCode } from "@/i18n/config";
 
@@ -12,37 +13,28 @@ interface Props {
 }
 
 const { avatar, author, publishedDate, wordCount, locale } = Astro.props;
-const totalTimeToRead = Math.ceil(wordCount / 200);
-
-const readableDate = new Intl.DateTimeFormat(locale, {
-	year: "numeric",
-	month: "short",
-	day: "numeric",
-}).format(publishedDate);
-const isoDate = publishedDate.toISOString();
+const minutes = Math.max(1, Math.ceil(wordCount / 200));
+const readingTime = locale === "ko" ? `약 ${minutes}분` : `${minutes} min read`;
 ---
 
-<div
-	class="text-muted info-list my-4 flex flex-wrap items-center justify-center space-x-2 text-sm"
->
-	<div class="flex items-center gap-1">
-		{
-			avatar && (
-				<Image
-					src={avatar}
-					alt={`Avatar of ${author}`}
-					width={avatar.width}
-					height={avatar.height}
-					class="inline-block h-6 w-6 rounded-full object-cover align-middle"
-				/>
-			)
-		}
-		{author}
-	</div>
-	<time datetime={isoDate}>
-		{readableDate}
-	</time>
-	<p>
-		{locale === "ko" ? `약 ${totalTimeToRead}분` : `${totalTimeToRead} min read`}
-	</p>
+<div class="mt-4 flex flex-col items-center justify-center gap-2 text-sm text-muted min-[480px]:flex-row min-[480px]:gap-3">
+	<span class="inline-flex min-w-0 max-w-full items-center gap-2 text-foreground">
+		<Image
+			src={avatar}
+			alt=""
+			width={24}
+			height={24}
+			densities={[1, 2]}
+			class="size-6 shrink-0 rounded-full object-cover"
+		/>
+		<span class="min-w-0 text-balance">{author}</span>
+	</span>
+	<span class="inline-flex shrink-0 items-center gap-3 tabular-nums">
+		<span aria-hidden="true" class="hidden size-[3px] rounded-full bg-muted/60 min-[480px]:block"></span>
+		<time datetime={publishedDate.toISOString().slice(0, 10)}>
+			{formatPostDate(publishedDate, locale)}
+		</time>
+		<span aria-hidden="true" class="size-[3px] rounded-full bg-muted/60"></span>
+		<span>{readingTime}</span>
+	</span>
 </div>

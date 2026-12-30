@@ -2,7 +2,7 @@
 import PostTags from "./PostTags.astro";
 import type { CollectionEntry } from "astro:content";
 import type { LocaleCode } from "@/i18n/config";
-import { getSlugSegment } from "@/utils/content";
+import { formatPostDate, getSlugSegment } from "@/utils/content";
 
 type Props = {
 	blog: CollectionEntry<"blogs">;
@@ -13,20 +13,16 @@ const { blog, locale } = Astro.props;
 const { title, publishedDate, tags, excerpt } = blog.data;
 const slugSegment = getSlugSegment(blog);
 
-const formattedDate = new Intl.DateTimeFormat(locale, {
-	year: "numeric",
-	month: "short",
-	day: "numeric",
-}).format(publishedDate);
+const formattedDate = formatPostDate(publishedDate, locale);
 ---
 
 <article class="py-8">
-	<div class="flex flex-col-reverse gap-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-		<h2 class="text-xl font-semibold tracking-tight sm:text-2xl">
-			<a class="hover:text-ultramarine" href={`/${locale}/blog/${slugSegment}`}>{title}</a>
+	<div class="relative flex flex-col-reverse gap-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+		<h2 class="min-w-0 text-pretty text-xl font-semibold tracking-tight sm:text-2xl">
+			<a class="after:absolute after:-inset-y-2 after:inset-x-0 hover:text-ultramarine" href={`/${locale}/blog/${slugSegment}`}>{title}</a>
 		</h2>
-		<time datetime={publishedDate.toISOString()} class="shrink-0 text-sm tabular-nums text-muted">{formattedDate}</time>
+		<time datetime={publishedDate.toISOString()} class="shrink-0 whitespace-nowrap text-sm tabular-nums text-muted">{formattedDate}</time>
 	</div>
-	{excerpt && <p class="mt-2 max-w-2xl leading-relaxed text-muted">{excerpt}</p>}
-	<PostTags tags={tags} locale={locale} />
+	{excerpt && <p class="mt-2 line-clamp-3 max-w-2xl leading-relaxed text-muted">{excerpt}</p>}
+	<PostTags tags={tags} locale={locale} limit={4} />
 </article>

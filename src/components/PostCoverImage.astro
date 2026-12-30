@@ -1,4 +1,5 @@
 ---
+import { isDefaultCover } from "@/utils/cover";
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import {
@@ -14,7 +15,9 @@ const { coverImage } = Astro.props;
 
 const commonImageProps = {
 	alt: "",
-	class: "mb-4 aspect-[4/2] story-width rounded-lg object-cover",
+	class: isDefaultCover(coverImage)
+		? "story-width h-[clamp(7.5rem,26vw,13rem)] object-cover"
+		: "story-width aspect-[2/1] object-cover",
 	fetchpriority: "high" as const,
 	loading: "eager" as const,
 };

@@ -9,10 +9,18 @@ type Props = {
 };
 
 const { blogs, locale } = Astro.props;
+const ordered = [...blogs].sort((a, b) =>
+	b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf() ||
+	a.slug.localeCompare(b.slug, locale)
+);
 ---
 
-<div class="divide-y divide-line">
-	{blogs.map((blog) => (
-		<Post blog={blog} locale={locale} />
-	))}
-</div>
+{ordered.length ? (
+	<div class="divide-y divide-line">
+		{ordered.map((blog) => <Post blog={blog} locale={locale} />)}
+	</div>
+) : (
+	<p class="py-10 text-center text-sm text-muted">
+		{locale === "ko" ? "아직 공개된 글이 없습니다." : "No stories published yet."}
+	</p>
+)}

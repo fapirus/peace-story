@@ -1,0 +1,62 @@
+---
+import type { LocaleCode } from "@/i18n/config";
+
+interface Props {
+	locale: LocaleCode;
+}
+
+const { locale } = Astro.props;
+const ko = locale === "ko";
+const action = "inline-flex min-h-11 items-center gap-1.5 hover:text-ultramarine";
+---
+
+<footer class="story-width mt-10 mb-8 border-t border-line pt-2 text-sm text-muted sm:mt-14 sm:mb-12">
+	<div class="flex flex-wrap items-center justify-end gap-x-6 sm:gap-x-8">
+		<button type="button" hidden data-copy-article data-success={ko ? "복사 완료" : "Copied"} class={action}>
+			<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+				<path d="M6 9a3 3 0 0 1 0-4l2.5-2.5a3.5 3.5 0 0 1 5 5L11 10M10 7a3 3 0 0 1 0 4l-2.5 2.5a3.5 3.5 0 0 1-5-5L5 6" />
+			</svg>
+			<span aria-live="polite">{ko ? "링크 복사" : "Copy link"}</span>
+		</button>
+		<a href="#page-top" class={action}>
+			{ko ? "맨 위로" : "Top"}
+			<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+				<path d="M8 14V2M3 7l5-5 5 5" />
+			</svg>
+		</a>
+	</div>
+	<label hidden data-manual-copy>
+		{ko ? "자동 복사가 되지 않아 주소를 직접 복사해 주세요." : "Automatic copy failed. Copy the address below."}
+		<input readonly type="url" class="mt-2 block w-full border border-line bg-background p-3 text-base text-foreground" />
+	</label>
+</footer>
+
+<script>
+	document.addEventListener("astro:page-load", () => {
+		const button = document.querySelector<HTMLButtonElement>("[data-copy-article]");
+		const status = button?.querySelector("span");
+		const fallback = document.querySelector<HTMLLabelElement>("[data-manual-copy]");
+		const input = fallback?.querySelector("input");
+		if (!button || !status || !fallback || !input) return;
+
+		const initial = status.textContent;
+		let timer: number;
+		button.hidden = false;
+		button.onclick = async () => {
+			const url = new URL(window.location.pathname, window.location.origin).href;
+			window.clearTimeout(timer);
+			try {
+				await navigator.clipboard.writeText(url);
+				fallback.hidden = true;
+				status.textContent = button.dataset.success!;
+				timer = window.setTimeout(() => (status.textContent = initial), 2000);
+			} catch {
+				status.textContent = initial;
+				fallback.hidden = false;
+				input.value = url;
+				input.focus();
+				input.select();
+			}
+		};
+	});
+</script>
