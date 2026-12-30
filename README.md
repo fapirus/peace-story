@@ -1,127 +1,50 @@
-# 🌿 Kiri
+# Peace Story
 
-**Kiri** is a **minimalistic personal blogging space** built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com).
+For every dream in the world.
 
-It’s fast, lightweight, and accessible — designed for writers and developers who want a clean, distraction-free space to share their thoughts.
+Astro와 Tailwind CSS로 만든 한국어·영어 블로그입니다. 글은 저장소 안의 MDX 파일로 관리합니다.
 
-Kiri comes with **light & dark themes**, thoughtful typography, and modern blog essentials. It’s open-source, customizable, and ready to deploy as your personal corner on the web.  
+## 로컬 실행
 
+Node.js 22와 Bun으로 확인했습니다.
+
+```sh
+bun install --frozen-lockfile
+bun run dev
+```
+
+[홈](http://localhost:4321/)에서 한국어 목록으로 이동합니다. 영어 목록은 [/en/](http://localhost:4321/en/)에 있습니다.
+
+## 글 한 편 추가하기
+
+1. [한국어 예제](src/content/blogs/ko/a-guide-to-editing-md-files.mdx)를 같은 폴더에 복사합니다. 파일명은 주소에 쓰이므로 `first-post.mdx`처럼 짧게 정합니다.
+2. 파일 상단 정보를 아래처럼 바꾸고 본문을 작성합니다. 사진은 `src/content/blogs/images/`에 넣거나 기본 이미지를 사용합니다.
+3. 미리보기에서 글과 태그를 확인하고 `bun run verify`를 실행합니다.
+
+```yaml
 ---
-
-## ✨ Features
-
-- ⚡ **Blazing fast** — optimized with near-perfect Lighthouse scores  
-- 📰 **RSS feed** — keep readers connected to your latest posts  
-- 🌍 **Sitemap generation** — better SEO out of the box  
-- 💻 **Syntax highlighting** — beautiful code snippets for technical posts  
-- 🌗 **Light & dark mode** — built-in theme switcher  
-- 📑 **Table of contents** — easy navigation for long-form articles  
-- 📊 **Reading progress indicator** — know how far you’ve come  
-- ♿ **Accessibility-first** — skip links, ARIA labels, and semantic markup  
-
+title: 첫 번째 글
+author: 필명
+avatar: ../images/default-avatar.webp
+coverImage: ../images/default-background.webp
+publishedDate: 2026-01-01
+excerpt: RSS와 공유 화면에 쓸 한 문장입니다.
+tags: ["개발 기록", "Astro"]
+locale: ko
+translationKey: first-post
 ---
+```
 
-## 🚀 Preview
+- 한국어 글만 먼저 올려도 됩니다. 영어판은 `src/content/blogs/en/`에 두고 `locale`을 `en`으로 바꿉니다. 두 글의 `translationKey`가 같으면 언어 전환 메뉴에서 서로 연결됩니다. 번역이 없으면 해당 언어의 홈으로 이동합니다.
+- 같은 언어에서 각 글의 `translationKey`는 고유해야 합니다. 공개 후에는 기존 링크가 유지되도록 파일명을 그대로 둡니다.
+- 모든 글이 빌드와 RSS에 포함됩니다. 초안은 콘텐츠 폴더 밖에서 작성하고 완성된 글만 넣습니다.
 
-![Kiri Screenshot](./screenshot.png)  
-*Minimal design, thoughtful details, and a space built for writing.*
+## 변경 사항 확인
 
-Deployed with [Vercel](https://vercel.com) at [kiri-ten.vercel.app](https://kiri-ten.vercel.app/)
+`bun run verify`는 정적 사이트를 빌드하고 홈 이동, 두 언어의 목록과 태그 페이지, 내부 글·태그 링크, 페이지 제목, 공유 이미지 경로와 RSS를 검사합니다. `bun run preview`로 빌드 결과를 열어 좁은 화면과 다크 모드도 확인합니다.
 
----
+배포할 때는 빌드 환경의 `SITE_URL`에 실제 사이트 주소를 지정합니다. 기본값은 `http://localhost:4321`입니다. 배포할 폴더는 `dist/`입니다.
 
-## 🛠️ Getting Started
+사이트 이름과 소개는 [src/constants.ts](src/constants.ts), 앱 이름은 [public/site.webmanifest](public/site.webmanifest), 기본 공유 이미지는 [public/images/peace-story.png](public/images/peace-story.png)에서 관리합니다.
 
-1. **Create a repository with Kiri**  
-   Click the "Use this template" button at the top of this page to create a new repository based on Kiri.
-
-2. **Clone your new repository**
-
-   ```bash
-   git clone https://github.com/your-username/kiri.git
-   cd kiri
-   ```
-
-3. **Install dependencies**
-
-   ```bash
-   bun install
-   ```
-
-   If you don't have Bun installed, you can get it from [bun.com](https://bun.com/).
-
-4. **Run the development server**
-
-   ```bash
-   bun run dev
-   ```
-
-   The site will be live at `http://localhost:4321/`.
-
-5. **Build for production**
-
-   ```bash
-   bun run build
-   ```
-
-   The output will be in the `.astro` directory.
-
----
-
-## ✍️ Writing Blog Posts
-
-1. **Create a new Markdown file**
-
-   Add a new `.mdx` file inside the language folder under `src/content/blogs/<lang>/`. For example, `src/content/blogs/en/` for English or `src/content/blogs/ko/` for Korean.
-
-2. **Add frontmatter**
-
-   At the top of your Markdown file, include the following frontmatter:
-
-   ```yaml
-   ---
-   title: Your Post Title
-   author: Author Name
-   avatar: ../images/default-avatar.webp
-   tags: ["Tag 1", "Tag 2"]
-   publishedDate: 2025-10-02
-   coverImage: ../images/default-background.webp
-   excerpt: A brief summary of your post.
-   locale: en # or ko
-   translationKey: shared-identifier-for-all-locales
-   ---
-   ```
-
-   Recommended dimensions for `coverImage` are 1024x576 pixels.
-
-3. **Write your content**
-
-   Use standard Markdown syntax to write your post. For another language, create a file with the same `translationKey` so the language switcher can route readers to the matching translation.
-
----
-
-## 📝 License
-
-Kiri is open-source under the MIT License. Feel free to fork, tweak, and make it your own.
-
----
-
-## 💡 Why Kiri?
-
-The web is full of heavy, bloated blog engines. Kiri takes a different path —
-it focuses on the essentials: speed, readability, ease of use, and accessibility.
-
-Whether you’re journaling, writing technical tutorials, or just experimenting,
-Kiri gives you a simple foundation that grows with you.
-
----
-
-## ✨ Want a feature?
-
-Feel free to open an issue or submit a pull request on GitHub. Contributions are welcome!
-
----
-
-## ❤️ Like Kiri?
-
-If you find Kiri useful, please give it a ⭐ on GitHub! It helps others discover the project and motivates me to keep improving it. Thank you!
+Kiri 테마를 기반으로 제작했습니다. [MIT 라이선스](LICENSE)

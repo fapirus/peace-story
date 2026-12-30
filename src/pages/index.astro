@@ -1,5 +1,5 @@
 ---
 import { DEFAULT_LOCALE } from "@/i18n/config";
 
-Astro.redirect(`/${DEFAULT_LOCALE}`);
+return Astro.redirect(`/${DEFAULT_LOCALE}/`, 301);
 ---

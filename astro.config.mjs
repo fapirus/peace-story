@@ -10,7 +10,7 @@ import mdx from '@astrojs/mdx';
 
 // https://astro.build/config
 export default defineConfig({
-	site: process.env.SITE_URL || 'https://localhost:4321',
+	site: process.env.SITE_URL || 'http://localhost:4321',
 	vite: {
 		plugins: [tailwindcss()],
 		resolve: {

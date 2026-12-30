@@ -3,7 +3,7 @@
   "configVersion": 0,
   "workspaces": {
     "": {
-      "name": "astro-blog",
+      "name": "peace-story",
       "dependencies": {
         "@astrojs/mdx": "4.3.6",
         "@astrojs/rss": "^4.0.12",

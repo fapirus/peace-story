@@ -24,6 +24,12 @@ export const getStaticPaths = async () => {
 		(map, entry) => {
 			const key = entry.data.translationKey;
 			const list = map.get(key) ?? [];
+			const duplicate = list.find((post) => post.data.locale === entry.data.locale);
+			if (duplicate) {
+				throw new Error(
+					`Duplicate translationKey "${key}" in ${duplicate.id} and ${entry.id}`,
+				);
+			}
 			list.push(entry);
 			map.set(key, list);
 			return map;

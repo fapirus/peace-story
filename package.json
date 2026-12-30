@@ -1,10 +1,11 @@
 {
-	"name": "astro-blog",
+	"name": "peace-story",
 	"type": "module",
 	"version": "0.0.1",
 	"scripts": {
 		"dev": "astro dev",
 		"build": "astro build",
+		"verify": "astro build && node scripts/verify.mjs",
 		"preview": "astro preview",
 		"astro": "astro"
 	},
